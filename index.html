@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DogWonder 🐶 | Galerie Canine Instantanée</title>
+    <meta name="description" content="Découvrez des milliers de photos de chiens aléatoires. Une galerie interactive, moderne et fun utilisant l'API Dog CEO.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-dog"></i>
+                <h1>DogWonder</h1>
+            </div>
+            <button id="theme-toggle" class="icon-btn" aria-label="Changer le thème">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="controls glass-panel">
+            <div class="select-group">
+                <div class="custom-select">
+                    <i class="fa-solid fa-filter"></i>
+                    <select id="breed-select">
+                        <option value="all">Toutes les races</option>
+                        <!-- Options injectées via JS -->
+                    </select>
+                </div>
+                
+                <div class="custom-select hidden" id="sub-breed-container">
+                    <select id="sub-breed-select">
+                        <option value="all">Toutes les sous-races</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="new-dog-btn" class="primary-btn">
+                <span>Nouveau Chien</span>
+                <i class="fa-solid fa-paw"></i>
+            </button>
+        </section>
+
+        <!-- Main Display -->
+        <main class="main-display">
+            <div class="image-card glass-panel">
+                
+                <div class="image-container">
+                    <div id="loader" class="loader">
+                        <div class="spinner">
+                            <i class="fa-solid fa-bone"></i>
+                        </div>
+                        <p>Recherche d'un bon toutou...</p>
+                    </div>
+                    
+                    <div id="error-msg" class="error-state hidden">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Oups ! Impossible de récupérer l'image.</p>
+                        <button class="retry-btn" onclick="fetchDog()">Réessayer</button>
+                    </div>
+
+                    <img id="dog-image" src="" alt="Un chien adorable" class="hidden">
+                    
+                    <div class="image-overlay">
+                        <span id="breed-name-display" class="breed-badge">Aléatoire</span>
+                    </div>
+                </div>
+
+                <div class="actions-bar">
+                    <button id="download-btn" class="action-btn tooltip" data-tooltip="Télécharger">
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                    <button id="share-btn" class="action-btn tooltip" data-tooltip="Copier le lien">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                    <button id="like-btn" class="action-btn tooltip" data-tooltip="J'aime">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <h2><i class="fa-solid fa-clock-rotate-left"></i> Récemment vus</h2>
+            <div class="history-grid" id="history-container">
+                <!-- Miniatures injectées via JS -->
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
